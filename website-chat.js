@@ -29,6 +29,7 @@
   const panel = root.querySelector('section');
   const toggle = root.querySelector('#toggle');
   const input = root.querySelector('input');
+  const form = root.querySelector('form');
   const send = root.querySelector('[type=submit]');
   const log = root.querySelector('#messages');
   const history = [];
@@ -50,7 +51,13 @@
   host.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !panel.hidden) setOpen(false);
   });
-  root.querySelector('form').onsubmit = async event => {
+  input.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.repeat && !send.disabled) form.requestSubmit(send);
+  });
+  form.onsubmit = async event => {
     event.preventDefault();
     const body = input.value.trim();
     if (!body || send.disabled) return;
