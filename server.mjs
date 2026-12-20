@@ -73,5 +73,5 @@ const server=createServer(async(req,res)=>{const path=new URL(req.url,'http://lo
  if(path==='/ops.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(readFileSync(root+'ops.js'));}
  const file={'/demo':'index.html','/app.js':'app.js','/core.js':'core.js','/knowledge.js':'knowledge.js','/knowledge-ui.js':'knowledge-ui.js','/knowledge-seed.json':'knowledge-seed.json','/style.css':'style.css'}[path];if(!file)return json(res,404,{error:'Not found'});res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.json')?'application/json':'text/html'});res.end(readFileSync(root+'dist/'+file));
  }catch(e){json(res,e.status||400,{error:e.status===500?'Internal error':e.message});}});
-server.listen(Number(env.PORT||8787),env.HOST||'127.0.0.1',()=>console.log('Lot & Deal CRM: http://localhost:'+(env.PORT||8787)+' (demo /, operations /ops)'));
+server.listen(Number(env.PORT||8787),env.HOST||'127.0.0.1',()=>console.log('CRM for Business: http://localhost:'+(env.PORT||8787)+' (demo /, operations /ops)'));
 process.on('SIGTERM',()=>server.close(()=>{db.close();process.exit(0);}));
